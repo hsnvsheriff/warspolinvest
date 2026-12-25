@@ -10,11 +10,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import "./landing.css";
 
-const getWork = t => [
-  ["/showroom/lounge.webp",t("Car showroom","Salon samochodowy"),"showroom",t("Commercial interiors","Wnętrza komercyjne")],
-  ["/exterior14.jpeg",t("Single-storey home","Dom parterowy"),"exteriors",t("Residential façades","Elewacje budynków mieszkalnych")],
-  ["/watertank6.png","S7 · Kraków","s7",t("Water infrastructure","Infrastruktura wodna")],
-];
 const getPhases = t => [
   ["plan",t("Blueprint", "Projekt"),t("What should the quote include? Mark which rooms need a complete fit-out and which can wait.","Co ma obejmować wycena? Wskaż pomieszczenia do pełnego wykończenia i te, które mogą poczekać.")],
   ["base",t("Foundations", "Fundamenty"),t("Two identical houses can need different foundations. Soil conditions and groundwater help explain the difference in cost.","Dwa identyczne domy mogą wymagać różnych fundamentów. Rodzaj gruntu i poziom wód gruntowych wpływają na koszt prac.")],
@@ -104,29 +99,6 @@ function Process(){
   </section>
 }
 
-// Computers stack the projects vertically. Phones show them in one row to swipe sideways.
-function Projects(){
-  const { t, lang } = useLocale();
-  const work = getWork(t);
-  const panels=useRef(null);
-  const [active,setActive]=useState(0);
-  const step=()=>panels.current.firstElementChild.offsetWidth;
-  return <section className="collection" id="projects">
-    <div className="row"><div><div className="caption">{t("Portfolio", "Portfolio")}</div><h2>{t("Selected projects", "Wybrane realizacje")}</h2></div>
-    <Link href={"/"+lang+"/projects"}>{t("All projects", "Wszystkie projekty")} <ArrowUpRight/></Link></div>
-    <div className="panels" ref={panels} onScroll={()=>setActive(Math.round(panels.current.scrollLeft/step()))}>
-      {work.map(([file,title,id,type],i)=><article key={file}>
-        <div className="project-photo"><Photo file={file} alt={title}/></div>
-        <div className="details"><small>{number(i)} / {type}</small><h3>{title}</h3>
-        <Link href={`/${lang}/projects#${id}`}>{t("View gallery","Zobacz galerię")} <ArrowUpRight size={18}/></Link></div>
-      </article>)}
-    </div>
-    <div className="row pager"><small>{t("Site photographs", "Zdjęcia z realizacji")}</small>
-      {work.map((item,i)=><button key={item[0]} aria-label={item[1]} aria-pressed={i===active} onClick={()=>panels.current.scrollTo({left:i*step()})}>{number(i)}</button>)}
-    </div>
-  </section>
-}
-
 const getLayers = t => [
   [t("Foundations", "Fundamenty"),t("Check whether site preparation, excavation and removal of excess soil are included alongside the concrete work.", "Sprawdź, czy poza betonowaniem cena obejmuje przygotowanie terenu, wykopy i wywóz ziemi.")],
   [t("Structure", "Konstrukcja"),t("Compare the same scope on both offers. Look for formwork, reinforcement, concrete delivery and lifting equipment.", "Porównaj zakres ofert. Sprawdź, czy uwzględniono szalunki, zbrojenie, dostawę betonu i pracę dźwigu.")],
@@ -189,5 +161,5 @@ function Closing(){
 }
 
 export default function Home(){
-  return <><div className="landing"><Hero/><Process/><Transformation/><Projects/><Expertise/><ProjectMap/><References/><Closing/></div><Footer home/></>;
+  return <><div className="landing"><Hero/><Process/><Transformation/><Expertise/><ProjectMap/><References/><Closing/></div><Footer home/></>;
 }
