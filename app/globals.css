@@ -40,3 +40,14 @@ a:hover {
 }
 
 /* That’s all. Nothing else interfering. */
+
+a.wpi-brand{display:inline-flex;align-items:center;width:fit-content;min-height:44px;gap:12px}
+.wpi-emblem{width:32px;height:auto;flex:none}
+.wpi-word{font:600 23px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em}
+.wpi-word span{font-weight:400;margin-left:.14em}
+@media(max-width:600px){
+  a.wpi-brand{gap:8px}
+  .wpi-emblem{width:25px}
+  .wpi-word{font-size:18px}
+}
+@media(max-width:370px){.wpi-bar .wpi-word{display:none}}

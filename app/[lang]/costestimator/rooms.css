@@ -1,0 +1,124 @@
+.budget{--red:#dc0026;--line:#dedee1;display:grid;grid-template-columns:46% 54%;color:#161618;background:white;font:16px/1.35 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.budget button,.budget summary{cursor:pointer;transition:background .22s,color .22s,border-color .22s}
+.budget button:disabled,.estimate-actions [aria-disabled=true]{opacity:.4;cursor:default}
+.budget :focus-visible{outline:2px solid #fe395d;outline-offset:3px}
+.estimate-view{position:sticky;top:0;align-self:start;height:100svh;min-height:450px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;background:#151618;color:white;padding:clamp(24px,3vw,60px);padding-top:calc(clamp(14px,2vw,44px) + var(--bar-height))}
+.estimate-caption,.estimate-player>div,.estimate-heading,.estimate-out>div,.estimate-actions,.estimate-add,.estimate-name,.shape-buttons{display:flex;align-items:center;gap:10px}
+.estimate-caption,.estimate-heading,.estimate-out>div{justify-content:space-between}
+.estimate-caption{font-size:clamp(19px,1.8vw,32px);letter-spacing:-.04em}
+.estimate-caption button,.shape-buttons button{font-size:14px;border:1px solid #777;border-radius:32px;padding:8px 16px}
+.budget .estimate-view .model,.estimate-plan{grid-column:1;grid-row:2;min-height:0;min-width:0;position:relative;background:radial-gradient(ellipse,#383a3f,transparent 71%)}
+.budget .model .still{object-fit:contain}
+.budget .model .skim{filter:grayscale(1) brightness(3.5)}
+.estimate-plan{display:grid;place-items:center}
+.estimate-plan svg{position:absolute;width:100%;height:100%}
+.estimate-player small{color:#bdbdc1;letter-spacing:.08em}
+.estimate-player span{margin-right:auto;letter-spacing:-.035em;font-size:clamp(16px,1.4vw,25px)}
+.estimate-player>div:first-child button,.estimate-heading button,.estimate-name button,.estimate-actions button{width:42px;height:42px;border-radius:50%;border:1px solid #777;display:grid;place-items:center;flex:none}
+.estimate-player svg,.estimate-add svg{width:18px}
+.estimate-player .estimate-ticks{gap:5px;margin:6px 0}
+.estimate-ticks button{flex:1;height:26px;display:grid;align-items:center}
+.estimate-ticks button:after{content:"";height:3px;background:#565659;transition:background .35s}
+.estimate-ticks button[data-on=true]:after{background:#ff2047}
+.estimate-view p{color:#bdbdc1;font-size:14px}
+.estimate-panel{padding:clamp(30px,4vw,80px) clamp(28px,5vw,110px);min-width:0;align-self:center}
+@media(min-width:901px){.estimate-panel{padding-top:calc(clamp(20px,2.6vw,60px) + var(--bar-height))}}
+.estimate-heading h1,.estimate-reset h2{font-size:clamp(36px,3.8vw,78px);letter-spacing:-.065em;font-weight:500;line-height:1.04}
+.estimate-heading{margin-bottom:34px}
+.estimate-heading button,.estimate-actions button,.estimate-name button{border-color:var(--line)}
+.budget-editor{scroll-margin-top:calc(var(--bar-height) + 18px)}
+.estimate-name{margin:0 0 16px}
+.estimate-name input{flex:1;min-width:0;padding:10px;border-bottom:1px solid var(--line)}
+.estimate-types,.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.measure-grid + .measure-field{margin-top:14px}
+.estimate-types button{position:relative;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:14px;text-align:left;padding:clamp(10px,1vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:14px;letter-spacing:-.02em}
+.estimate-types button:before{content:"";width:13px;height:13px;border-radius:50%;border:1px solid #aaa}
+.estimate-types [aria-pressed=true]{border-color:#171719;background:#171719;color:white}
+.estimate-types [aria-pressed=true]:before{background:#ff1742;border-color:#ff1742}
+.estimate-types span{font-size:clamp(16px,1.3vw,26px);line-height:1.1;letter-spacing:-.04em}
+.estimate-types strong{font-weight:500;font-size:15px;opacity:.8}
+.measure-modes{display:flex;margin:24px 0;background:#f2f2f3;border-radius:30px;padding:4px}
+.measure-modes button{padding:10px 4px;flex:auto;border-radius:24px;font-size:14px}
+.measure-modes [aria-pressed=true]{background:white;box-shadow:0 1px 5px #0002}
+.shape-buttons{margin-bottom:16px}
+.shape-buttons button{border-color:var(--line)}
+.shape-buttons [aria-pressed=true]{border-color:currentColor}
+.measure-field{display:block;font-size:14px;min-width:0}
+.measure-field:only-child{grid-column:1/-1}
+.measure-field span{display:flex;align-items:center;gap:8px;color:#68686c;font-size:19px;border-bottom:1px solid #aaa}
+.measure-field input{padding:7px 0;width:100%;min-width:0;font-size:30px;letter-spacing:-.04em;color:#151618}
+.budget .measure-field input:focus{outline:none}
+.measure-field span:focus-within{border-color:var(--red)}
+.measurement-note,.estimate-out p,.budget [role=alert]{color:#66676b;font-size:14px;margin-top:10px}
+.budget [role=alert]{color:#be0021}
+.deductions{font-size:14px;margin:15px 0}
+.deductions summary{margin-bottom:10px}
+.estimate-list{margin-top:24px}
+.estimate-list button{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:13px 0;width:100%;border-top:1px solid var(--line);font-size:14px;text-align:left;overflow-wrap:anywhere}
+.estimate-list [aria-pressed=true]{color:var(--red)}
+.estimate-add{gap:24px;margin:18px 0}
+.estimate-add button{display:flex;align-items:center;gap:5px;font-size:15px;min-height:40px}
+.estimate-out{border-top:1px solid var(--line);padding:24px 0}
+.estimate-out>div{font-size:15px}
+.estimate-out strong{display:block;font-weight:500;letter-spacing:-.065em;font-size:clamp(30px,3.4vw,66px);margin-top:6px;line-height:1.1;overflow-wrap:anywhere}
+.estimate-actions a,.estimate-reset button{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:white;border-radius:40px;padding:16px 24px;flex:1;transition:background .25s}
+.estimate-actions button{height:56px;width:56px}
+.estimate-reset{margin:auto;padding:32px;background:white;color:#171719;max-width:min(94vw,480px);border-radius:20px}
+.estimate-reset::backdrop{background:#0009}
+.estimate-reset h2{font-size:32px;margin-bottom:24px}
+.estimate-reset button{display:inline-flex;margin-right:8px}
+.estimate-reset button:first-of-type{background:#eee;color:#171719}
+.estimate-paper{display:none}
+@media(hover:hover){
+ .estimate-actions a[href]:hover{background:#171719}
+ .budget button:not(:disabled,[aria-pressed=true]):hover{border-color:var(--red);color:#e80934}
+}
+@media(prefers-reduced-motion:no-preference){
+ .estimate-out strong,.measure-grid,.estimate-player span,.estimate-plan{animation:estimate-in .32s ease-out}
+ @keyframes estimate-in{from{opacity:.5;transform:translateY(5px)}}
+}
+@media(max-width:900px){
+ .budget{display:block}
+ .estimate-view{position:relative;top:auto;height:calc(clamp(295px,39svh,460px) + var(--bar-height));min-height:0;padding:calc(10px + var(--bar-height)) 5% 16px;gap:3px}
+ .estimate-panel{padding:25px 5% 50px}
+ .estimate-heading{margin-bottom:20px}
+ .estimate-player>div{gap:6px}
+ .estimate-player>div:first-child button{height:36px;width:36px}
+ .estimate-player .estimate-ticks{margin:0}
+ .estimate-player p{font-size:12px}
+ .estimate-types button{padding:14px;gap:10px}
+ .estimate-types strong,.measure-modes button{font-size:13px}
+ .estimate-out strong{font-size:clamp(30px,8vw,48px)}
+ .estimate-list button{grid-template-columns:1fr auto}
+ .estimate-list b{grid-column:1/-1}
+}
+@media print{
+ .wpi-bar,.company-footer,.estimate-panel,.estimate-view,.estimate-reset{display:none!important}
+ .budget{display:block}
+ .estimate-paper{display:block;white-space:pre-wrap;line-height:2;overflow-wrap:anywhere}
+ .estimate-paper h1{font-size:28px;margin-bottom:30px}
+}
+@media(max-width:600px),(min-width:901px) and (max-width:1120px){
+ .estimate-types{gap:6px}
+ .estimate-types button{gap:6px;padding:12px}
+ .estimate-types button:before{display:none}
+ .estimate-types span{margin-right:auto}
+ .estimate-types strong{font-size:14px}
+}
+/* Reserve the caption space so the ceiling stays still as the steps change. */
+.estimate-player p{min-height:2.7em}
+.estimate-player small{white-space:nowrap}
+@media(max-width:480px){
+ .estimate-player>div:first-child{min-height:44px}
+ .estimate-player p{min-height:4.05em}
+}
+/* Installation frames play on a canvas above the still images. */
+.budget .model img[data-sheet]{display:none}
+.budget .model canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.budget .model[data-playing] canvas{display:block}
+.budget .model[data-playing] .still{visibility:hidden}
+/* Seven types: the modular ceiling takes a full row, so skim coating and painting sit side by side. */
+.estimate-types button[data-kind="modular"]{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
+.estimate-types button[data-kind="modular"]:before{flex:none}
+.estimate-types button[data-kind="modular"] span{margin-right:auto}
+.estimate-types button[data-kind="modular"] strong{white-space:nowrap}

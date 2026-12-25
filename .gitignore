@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/generated_images/
+/WarsPolInvest-preview.html
+
+/.warspol-inbox/
+
+/Warspol-GK.html
+/Warspol-*.bundle
+
+/Warspol-Motion.html
+
+/Warspol-Systems.html
+
+/Warspol-Atlas.html
+/Warspol-Atlas.mp4
+/Warspol-Estimator.html
+
+/.recovery-warspol/
