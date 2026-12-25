@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { Brand, useLocale } from "./Locale";
 
-export const email = "warspolinvest@gmail.com";
+export const email = "info@warspolinvest.pl";
+export const office = "ul. Świeradowska 47, 02-662 Warszawa";
+export const officeMap = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(office);
 export function draft(subject, body) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -36,6 +38,7 @@ export default function Footer({home=false}){
         <address>
           <a href="tel:+48888656680">+48 888 656 680</a>
           <a href={"mailto:"+email}>{email} <ArrowUpRight size={18} aria-hidden="true"/></a>
+          <a href={officeMap} target="_blank" rel="noopener noreferrer">{office} <ArrowUpRight size={18} aria-hidden="true"/></a>
         </address>
       </div>
       <nav aria-label={t("Company","Firma")}>

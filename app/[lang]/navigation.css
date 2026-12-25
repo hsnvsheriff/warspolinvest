@@ -121,7 +121,7 @@ main#start{padding-top:0}
 .company-footer address{font-style:normal}
 .footer-contact a{width:fit-content}
 .footer-contact a:first-child{font-size:clamp(34px,4vw,82px);letter-spacing:-.055em;line-height:1.15;white-space:nowrap}
-.footer-contact a:last-child{margin-top:16px;font-size:clamp(17px,1.45vw,26px);letter-spacing:-.02em;color:var(--wpi-muted)}
+.footer-contact a:not(:first-child){margin-top:16px;font-size:clamp(17px,1.45vw,26px);letter-spacing:-.02em;color:var(--wpi-muted)}
 .company-footer :is(nav,address,.footer-base) a:hover{color:var(--wpi-paper)}
 .footer-base{border-top:1px solid var(--wpi-rule);padding-block:24px;color:var(--wpi-muted);font-size:13px;justify-content:space-between}
 .footer-base div{gap:24px}

@@ -1,4 +1,5 @@
-export function chooseLanguage(saved, accept = "", country = "") {
+// The visitor's own choice comes first, then the browser language. Everyone else gets Polish.
+export function chooseLanguage(saved, accept = "") {
   if (saved === "pl" || saved === "en") return saved;
   const preferences = accept.toLowerCase().split(",").map(entry => {
     const [tag, ...params] = entry.trim().split(";");
@@ -7,7 +8,5 @@ export function chooseLanguage(saved, accept = "", country = "") {
   }).filter(({q}) => q >= 0 && q <= 1).sort((a,b) => b.q - a.q);
   const supported = preferences.find(({lang,q}) => q > 0 && (lang === "pl" || lang === "en"));
   if (supported) return supported.lang;
-  const fallback = country.toUpperCase() === "PL" ? "pl" : "en";
-  return preferences.some(({lang,q}) => lang === fallback && q === 0)
-    ? (fallback === "pl" ? "en" : "pl") : fallback;
+  return preferences.some(({lang,q}) => lang === "pl" && q === 0) ? "en" : "pl";
 }

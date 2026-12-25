@@ -104,24 +104,27 @@ function Process(){
   </section>
 }
 
+// Computers stack the projects vertically. Phones show them in one row to swipe sideways.
 function Projects(){
   const { t, lang } = useLocale();
   const work = getWork(t);
-  const [area,p,go]=useTravel(work.length);
-  return <section className="track" id="projects" ref={area}><div className="collection">
+  const panels=useRef(null);
+  const [active,setActive]=useState(0);
+  const step=()=>panels.current.firstElementChild.offsetWidth;
+  return <section className="collection" id="projects">
     <div className="row"><div><div className="caption">{t("Portfolio", "Portfolio")}</div><h2>{t("Selected projects", "Wybrane realizacje")}</h2></div>
     <Link href={"/"+lang+"/projects"}>{t("All projects", "Wszystkie projekty")} <ArrowUpRight/></Link></div>
-    <div className="panels" style={{transform:`translateX(-${p*100}%)`}}>
-      {work.map(([file,title,id,type],i)=><article key={file} aria-hidden={i!==Math.round(p)}>
+    <div className="panels" ref={panels} onScroll={()=>setActive(Math.round(panels.current.scrollLeft/step()))}>
+      {work.map(([file,title,id,type],i)=><article key={file}>
         <div className="project-photo"><Photo file={file} alt={title}/></div>
         <div className="details"><small>{number(i)} / {type}</small><h3>{title}</h3>
-        <Link href={`/${lang}/projects#${id}`} tabIndex={i===Math.round(p)?0:-1}>{t("View gallery","Zobacz galerię")} <ArrowUpRight size={18}/></Link></div>
+        <Link href={`/${lang}/projects#${id}`}>{t("View gallery","Zobacz galerię")} <ArrowUpRight size={18}/></Link></div>
       </article>)}
     </div>
     <div className="row pager"><small>{t("Site photographs", "Zdjęcia z realizacji")}</small>
-      {work.map((item,i)=><button key={item[0]} aria-label={item[1]} aria-pressed={i===Math.round(p)} onClick={()=>go(i)}>{number(i)}</button>)}
+      {work.map((item,i)=><button key={item[0]} aria-label={item[1]} aria-pressed={i===active} onClick={()=>panels.current.scrollTo({left:i*step()})}>{number(i)}</button>)}
     </div>
-  </div></section>
+  </section>
 }
 
 const getLayers = t => [

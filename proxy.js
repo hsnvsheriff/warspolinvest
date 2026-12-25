@@ -5,8 +5,7 @@ export function proxy(request) {
   const url = request.nextUrl.clone();
   const lang = chooseLanguage(
     request.cookies.get("wpi-lang")?.value,
-    request.headers.get("accept-language") || "",
-    request.headers.get("x-vercel-ip-country") || request.headers.get("cf-ipcountry") || ""
+    request.headers.get("accept-language") || ""
   );
   url.pathname = "/" + lang + (url.pathname === "/" ? "" : url.pathname);
   const response = NextResponse.redirect(url);

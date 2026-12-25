@@ -55,8 +55,11 @@ assert.deepEqual(measure({...skim,mode:"room",deduction:"3,6"}),{area:65,range:[
 assert.deepEqual(estimate([wall,skim,paint]).range,[15500,20000]);
 assert.equal(chooseLanguage("pl","en-US"),"pl");
 assert.equal(chooseLanguage("","pl-PL,en;q=.8"),"pl");
-assert.equal(chooseLanguage("","fr","PL"),"pl");
-assert.equal(chooseLanguage("","en-GB","PL"),"en");
+assert.equal(chooseLanguage("en","pl-PL"),"en");
+assert.equal(chooseLanguage("","en-GB"),"en");
+assert.equal(chooseLanguage("","fr"),"pl");
+assert.equal(chooseLanguage("",""),"pl");
+assert.equal(chooseLanguage("","fr,pl;q=0"),"en");
 
 for(const lang of ["en","pl"]){
   for(const path of ["","/projects","/about","/contact","/build","/costestimator"]){

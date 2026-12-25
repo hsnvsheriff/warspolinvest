@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Copy } from "lucide-react";
 import {useLocale} from "../Locale";
-import Footer, {draft,email} from "../Footer";
+import Footer, {draft,email,office,officeMap} from "../Footer";
 
 export default function Contact(){
   const {lang,t}=useLocale();
@@ -53,6 +53,7 @@ export default function Contact(){
           <h1>{t("Let’s talk","Porozmawiajmy")}<em>.</em></h1>
           <a href="tel:+48888656680">+48 888 656 680 <ArrowUpRight/></a>
           <a href={"mailto:"+email}>{email} <ArrowUpRight/></a>
+          <a href={officeMap} target="_blank" rel="noopener noreferrer">{office} <ArrowUpRight/></a>
         </div>
       </aside>
       <form onSubmit={submit} onChange={()=>setMessage("")}>
