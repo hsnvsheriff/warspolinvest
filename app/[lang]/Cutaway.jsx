@@ -3,8 +3,9 @@ import Image from "next/image";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 
 // Keep the final high-resolution still underneath each short installation sequence.
+// The sequences are large, so they load only once the model is armed.
 // A missed download, a jump across steps or reduced motion always leaves a complete model.
-export default function Cutaway({ceiling,lining=false,insulated=false,attic=false,modular=false,finish="",step,stages}){
+export default function Cutaway({ceiling,lining=false,insulated=false,attic=false,modular=false,finish="",armed=true,step,stages}){
  const ref=useRef(null);
  const last=useRef(step);
  const [near,load]=useState(false);
@@ -71,7 +72,7 @@ export default function Cutaway({ceiling,lining=false,insulated=false,attic=fals
  const still=i=>finish?"wall"+(finish==="skim"&&i===0?5:6):type+i;
  return <div ref={ref} className="model">
    {stages.map(([label],i)=><Image className={"still"+(white(i)?" skim":"")} key={i} alt={step===i?label:""} fill unoptimized src={'/systems/'+still(i)+'.webp'} style={{opacity:i===step?1:0}}/>)}
-   {near&&Array.from({length:finish?0:modular||attic||insulated||lining?stages.length-1:ceiling?3:4},(_,i)=>i+1).map(i=><Image key={i} data-sheet={i} alt="" width={1} height={1} loading="eager" unoptimized src={'/systems/'+type+'-'+i+'.webp'}/>)}
+   {near&&armed&&Array.from({length:finish?0:modular||attic||insulated||lining?stages.length-1:ceiling?3:4},(_,i)=>i+1).map(i=><Image key={i} data-sheet={i} alt="" width={1} height={1} loading="eager" unoptimized src={'/systems/'+type+'-'+i+'.webp'}/>)}
    <canvas aria-hidden="true"/>
  </div>
 }
